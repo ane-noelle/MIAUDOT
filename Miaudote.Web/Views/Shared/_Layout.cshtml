@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
@@ -29,10 +31,20 @@
             <a href="/Contato">Contato</a>
         </nav>
 
-        <a href="/Solicitacoes/Criar"
-           class="btn-topo">
-            ♡ Adotar
+      <div class="botoes-topo">
+
+    @if (Context.Session.GetString("Administrador") == "true")
+    {
+        <a asp-controller="Login"
+           asp-action="Logout"
+           class="btn-sair">
+            Sair
         </a>
+    }
+
+</div>
+
+</div>
     </header>
 
     <main>

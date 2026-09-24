@@ -2,35 +2,48 @@
     ViewData["Title"] = "Login";
 }
 
-<h1>Login do Administrador</h1>
+<div class="formulario-area">
 
-@if (ViewBag.Erro != null)
-{
-    <p style="color:red;">
-        @ViewBag.Erro
-    </p>
-}
+    <div class="form-box">
 
-<form method="post">
+        <h1>Login do Administrador</h1>
 
-    <div>
-        <label>E-mail</label>
-        <input type="email"
-               name="email" />
+        <p>
+            Entre para acessar o painel administrativo do MIAUDOTE.
+        </p>
+
+        @if (ViewBag.Erro != null)
+        {
+            <div class="erro-login">
+                @ViewBag.Erro
+            </div>
+        }
+
+        <form method="post">
+
+            <label>E-mail</label>
+
+            <input type="email"
+                   name="email"
+                   required />
+
+            <label>Senha</label>
+
+            <input type="password"
+                   name="senha"
+                   required />
+
+            <div class="botoes-form">
+
+                <button type="submit"
+                        class="enviar">
+                    Entrar
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
-    <br />
-
-    <div>
-        <label>Senha</label>
-        <input type="password"
-               name="senha" />
-    </div>
-
-    <br />
-
-    <button type="submit">
-        Entrar
-    </button>
-
-</form>
+</div>

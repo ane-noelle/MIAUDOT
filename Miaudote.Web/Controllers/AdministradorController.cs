@@ -14,6 +14,12 @@ public class AdministradorController : Controller
     {
         _contexto = contexto;
     }
+    private bool EstaLogado()
+{
+    return HttpContext.Session.GetString(
+        "Administrador"
+    ) == "true";
+}
     [HttpGet]
 public IActionResult NovoAnimal()
 {
@@ -21,7 +27,14 @@ public IActionResult NovoAnimal()
 }
 
        public async Task<IActionResult> Index()
+       
     {
+        if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
         ViewBag.TotalAnimais =
             await _contexto.Animais.CountAsync();
 
@@ -45,6 +58,12 @@ public IActionResult NovoAnimal()
 
     public async Task<IActionResult> Mensagens()
     {
+        if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
         var mensagens = await _contexto.MensagensContato
             .AsNoTracking()
             .OrderByDescending(m => m.DataEnvio)
@@ -54,6 +73,12 @@ public IActionResult NovoAnimal()
     }
     public async Task<IActionResult> Animais()
 {
+    if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
     var animais = await _contexto.Animais
         .AsNoTracking()
         .Include(a => a.Especie)
@@ -65,6 +90,12 @@ public IActionResult NovoAnimal()
 }
 public async Task<IActionResult> EditarAnimal(int id)
 {
+    if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
     var animal = await _contexto.Animais
         .Include(a => a.Especie)
         .Include(a => a.Cidade)
@@ -81,6 +112,12 @@ public async Task<IActionResult> EditarAnimal(int id)
 [HttpPost]
 public async Task<IActionResult> EditarAnimal(Animal animal)
 {
+    if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
     var animalBanco = await _contexto.Animais
         .FirstOrDefaultAsync(a => a.Id == animal.Id);
 
@@ -100,6 +137,12 @@ public async Task<IActionResult> EditarAnimal(Animal animal)
 }
 public async Task<IActionResult> ExcluirAnimal(int id)
 {
+    if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
     var animal = await _contexto.Animais
         .FirstOrDefaultAsync(a => a.Id == id);
 
@@ -117,6 +160,12 @@ public async Task<IActionResult> ExcluirAnimal(int id)
 [HttpPost]
 public async Task<IActionResult> NovoAnimal(Animal animal)
 {
+    if (!EstaLogado())
+{
+    return RedirectToAction(
+        "Index",
+        "Login");
+}
     if (!ModelState.IsValid)
     {
         return View(animal);

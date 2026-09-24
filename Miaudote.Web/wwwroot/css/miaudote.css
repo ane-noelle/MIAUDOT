@@ -1681,76 +1681,75 @@ gap:20px;
 
 .pet-page{
     width:100%;
+    background:#f5efe6;
 }
 
 .detalhe-pet{
     display:flex;
+    width:100%;
     min-height:calc(100vh - 95px);
 }
-
 .pet-foto{
-    flex:1;
+    width:50%;
 }
 
 .pet-foto img{
     width:100%;
     height:100%;
+    min-height:calc(100vh - 95px);
     object-fit:cover;
     display:block;
 }
 
 .pet-info{
-    flex:1;
-    padding:30px;
+    width:50%;
+    padding:35px;
     background:#f8f8f8;
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
 }
 
 .top-info{
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    gap:20px;
     margin-bottom:10px;
 }
 
 .top-info h1{
     font-size:48px;
     color:#243b63;
+    margin:0;
 }
 
 .tipo{
     background:#ffe3f0;
     color:#ff6fa5;
-    padding:8px 18px;
-    border-radius:30px;
-    font-weight:600;
+    padding:8px 16px;
+    border-radius:20px;
     font-size:14px;
+    font-weight:600;
 }
 
 .pet-info h2{
-    font-size:28px;
     color:#243b63;
-    margin-bottom:8px;
+    font-size:28px;
+    margin-bottom:10px;
 }
 
 .cidade{
-    margin-bottom:15px;
-    font-size:18px;
+    margin-bottom:18px;
+    font-size:16px;
 }
 
 .descricao{
     font-size:15px;
-    line-height:1.7;
+    line-height:1.6;
     margin-bottom:20px;
 }
 
 .atributos{
     display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
     margin-bottom:20px;
 }
 
@@ -1758,6 +1757,7 @@ gap:20px;
     background:white;
     padding:15px;
     border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
 }
 
 .box p{
@@ -1769,17 +1769,19 @@ gap:20px;
 .box h3{
     color:#243b63;
     font-size:18px;
+    margin:0;
 }
 
 .temperamento-titulo{
     margin-bottom:10px;
+    color:#243b63;
 }
 
 .temperamento{
     display:flex;
     flex-wrap:wrap;
     gap:10px;
-    margin-bottom:20px;
+    margin-bottom:25px;
 }
 
 .temperamento span{
@@ -1791,34 +1793,435 @@ gap:20px;
 
 .adotar-btn{
     display:block;
+    width:100%;
     text-align:center;
     text-decoration:none;
-
     background:#ff6fa5;
     color:white;
-
     padding:16px;
     border-radius:15px;
-
     font-size:20px;
     font-weight:700;
+    margin-bottom:20px;
 }
 
 .adotar-btn:hover{
     background:#ff4f96;
 }
 
+.voltar-link{
+    display:inline-block;
+    text-decoration:none;
+    color:#8d5cf6;
+    font-weight:600;
+}
+
+.voltar-link:hover{
+    color:#7447d8;
+}
+
 @media(max-width:1100px){
 
     .detalhe-pet{
-        flex-direction:column;
+        grid-template-columns:1fr;
     }
 
-    .pet-foto{
+    .pet-foto img{
         height:400px;
     }
 
     .top-info h1{
         font-size:38px;
     }
+}
+.botoes-topo{
+    
+
+    display:flex;
+    gap:10px;
+}
+
+.btn-sair{
+    background:#8d5cf6;
+    color:white;
+    text-decoration:none;
+    padding:13px 28px;
+    border-radius:30px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-sair:hover{
+    background:#7447d8;
+}
+/* =====================================
+   PAINEL ADMINISTRATIVO
+===================================== */
+
+.painel-admin{
+    padding:40px;
+}
+
+.painel-admin h1{
+    color:#8d5cf6;
+    margin-bottom:30px;
+}
+
+.cards-dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.card-dashboard{
+    padding:25px;
+    border-radius:20px;
+    color:white;
+    text-align:center;
+}
+
+.card-dashboard h3{
+    margin-bottom:15px;
+}
+
+.card-dashboard p{
+    font-size:40px;
+    font-weight:bold;
+}
+
+.animais{
+    background:#8d5cf6;
+}
+
+.pendentes{
+    background:#ffb74d;
+}
+
+.aprovadas{
+    background:#66bb6a;
+}
+
+.recusadas{
+    background:#ef5350;
+}
+
+.admin-acoes{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.admin-btn{
+    background:#ff6fa5;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:15px;
+    font-weight:600;
+}
+
+.admin-btn:hover{
+    background:#ff4f96;
+}
+
+@media(max-width:900px){
+
+    .cards-dashboard{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .cards-dashboard{
+        grid-template-columns:1fr;
+    }
+
+}
+.status-pendente{
+    background:#fff3cd;
+    color:#856404;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.status-aprovada{
+    background:#d4edda;
+    color:#155724;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.status-recusada{
+    background:#f8d7da;
+    color:#721c24;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+/* =====================================
+   SOLICITAÇÕES
+===================================== */
+
+.solicitacoes-page{
+    padding:40px;
+}
+
+.solicitacoes-page h1{
+    color:#8d5cf6;
+    margin-bottom:25px;
+}
+
+.tabela-solicitacoes{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.tabela-solicitacoes thead{
+    background:#8d5cf6;
+    color:white;
+}
+
+.tabela-solicitacoes th,
+.tabela-solicitacoes td{
+    padding:15px;
+    text-align:left;
+}
+
+.tabela-solicitacoes tbody tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+.status-pendente{
+    background:#fff3cd;
+    color:#856404;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.status-aprovada{
+    background:#d4edda;
+    color:#155724;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.status-recusada{
+    background:#f8d7da;
+    color:#721c24;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.btn-aprovar{
+    background:#4CAF50;
+    color:white;
+    padding:8px 12px;
+    border-radius:10px;
+    text-decoration:none;
+    margin-right:6px;
+}
+
+.btn-recusar{
+    background:#f44336;
+    color:white;
+    padding:8px 12px;
+    border-radius:10px;
+    text-decoration:none;
+}
+/* =====================================
+   GERENCIAR ANIMAIS
+===================================== */
+
+.animais-admin-page{
+    padding:40px;
+}
+
+.topo-admin{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.topo-admin h1{
+    color:#8d5cf6;
+}
+
+.btn-novo-animal{
+    background:#8d5cf6;
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.tabela-animais{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.tabela-animais thead{
+    background:#8d5cf6;
+    color:white;
+}
+
+.tabela-animais th,
+.tabela-animais td{
+    padding:15px;
+    text-align:left;
+}
+
+.tabela-animais tbody tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+.status-animal{
+    background:#e8dbff;
+    color:#8d5cf6;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.btn-editar{
+    background:#4CAF50;
+    color:white;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:10px;
+    margin-right:6px;
+}
+
+.btn-excluir{
+    background:#f44336;
+    color:white;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:10px;
+}
+/* =====================================
+   MENSAGENS
+===================================== */
+
+.mensagens-page{
+    padding:40px;
+}
+
+.mensagens-page h1{
+    color:#8d5cf6;
+    margin-bottom:25px;
+}
+
+.sem-registros{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.tabela-mensagens{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.tabela-mensagens thead{
+    background:#8d5cf6;
+    color:white;
+}
+
+.tabela-mensagens th,
+.tabela-mensagens td{
+    padding:15px;
+    text-align:left;
+}
+
+.tabela-mensagens tbody tr:nth-child(even){
+    background:#f8f8f8;
+}
+/* =====================================
+   LOGIN
+===================================== */
+
+.erro-login{
+    background:#f8d7da;
+    color:#721c24;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-weight:600;
+}
+
+css
+.botoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.botoes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Adotar Agora */
+.btn-adotar {
+    background-color: #e76f51;
+    color: #ffffff !important;
+}
+
+.btn-adotar:hover {
+    background-color: #d85c3f;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Buscar Pets */
+.btn-buscar {
+    background-color: #ffffff;
+    color: #e76f51 !important;
+    border: 2px solid #e76f51;
+}
+
+.btn-buscar:hover {
+    background-color: #e76f51;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Imagem principal */
+.imagem img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    border-radius: 20px;
 }

@@ -4,77 +4,74 @@
     ViewData["Title"] = "Solicitar Adoção";
 }
 
-<div class="container">
+<div class="formulario-area">
 
-    <h1>Solicitação de Adoção</h1>
-    @if (TempData["Sucesso"] != null)
-{
-    <div class="mensagem-sucesso">
-        @TempData["Sucesso"]
-    </div>
-}
+    <div class="form-box">
 
-    <h2>@Model.Animal?.Nome</h2>
+        <h1>Solicitação de Adoção</h1>
 
-    <p>
-        <strong>Espécie:</strong>
-        @(Model.Animal?.Especie?.Nome ?? "Não informada")
-    </p>
+        @if (TempData["Sucesso"] != null)
+        {
+            <div class="mensagem-sucesso">
+                @TempData["Sucesso"]
+            </div>
+        }
 
-    <p>
-        <strong>Cidade:</strong>
-        @(Model.Animal?.Cidade?.Nome ?? "Não informada")
-    </p>
+        <h2>@Model.Animal?.Nome</h2>
 
-    <hr />
+        <p>
+            <strong>Espécie:</strong>
+            @(Model.Animal?.Especie?.Nome ?? "Não informada")
+        </p>
 
-    <form method="post">
-        <div asp-validation-summary="All"></div>
+        <p>
+            <strong>Cidade:</strong>
+            @(Model.Animal?.Cidade?.Nome ?? "Não informada")
+        </p>
 
-        @Html.AntiForgeryToken()
+        <form method="post">
 
-        <input asp-for="AnimalId" type="hidden" />
+            <div asp-validation-summary="All"></div>
 
-        <div>
+            @Html.AntiForgeryToken()
+
+            <input asp-for="AnimalId" type="hidden" />
+
             <label asp-for="NomeCompleto"></label>
             <input asp-for="NomeCompleto" />
             <span asp-validation-for="NomeCompleto"></span>
-        </div>
 
-        <div>
             <label asp-for="Email"></label>
             <input asp-for="Email" />
             <span asp-validation-for="Email"></span>
-        </div>
 
-        <div>
             <label asp-for="Telefone"></label>
             <input asp-for="Telefone" />
             <span asp-validation-for="Telefone"></span>
-        </div>
 
-        <div>
             <label asp-for="Cidade"></label>
             <input asp-for="Cidade" />
-            <span asp-validation-for="Cidade"></span>
-        </div>
 
-        <div>
             <label asp-for="Endereco"></label>
             <input asp-for="Endereco" />
-            <span asp-validation-for="Endereco"></span>
-        </div>
 
-        <div>
             <label asp-for="MotivoAdocao"></label>
-            <textarea asp-for="MotivoAdocao" rows="5"></textarea>
-            <span asp-validation-for="MotivoAdocao"></span>
-        </div>
 
-        <button type="submit">
-            Enviar Solicitação
-        </button>
+            <textarea asp-for="MotivoAdocao"
+                      rows="6">
+            </textarea>
 
-    </form>
+            <div class="botoes-form">
+
+                <button type="submit"
+                        class="enviar">
+                    Enviar Solicitação
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </div>

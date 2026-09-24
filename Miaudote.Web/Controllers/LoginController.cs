@@ -16,6 +16,11 @@ public class LoginController : Controller
         if (email == "admin@miaudote.com.br" &&
             senha == "123456")
         {
+            HttpContext.Session.SetString(
+                "Administrador",
+                "true"
+            );
+
             return RedirectToAction(
                 "Index",
                 "Administrador");
@@ -25,5 +30,14 @@ public class LoginController : Controller
             "E-mail ou senha inválidos.";
 
         return View();
+    }
+
+    public IActionResult Logout()
+    {
+        HttpContext.Session.Clear();
+
+        return RedirectToAction(
+            "Index",
+            "Login");
     }
 }

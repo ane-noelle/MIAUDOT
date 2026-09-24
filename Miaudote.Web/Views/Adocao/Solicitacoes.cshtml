@@ -4,53 +4,94 @@
     ViewData["Title"] = "Solicitações";
 }
 
-<h1>Solicitações de Adoção</h1>
+<div class="solicitacoes-page">
 
-@if (!Model.Any())
-{
-    <p>Nenhuma solicitação encontrada.</p>
-}
-else
-{
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>Animal</th>
-                <th>Nome</th>
-                <th>Cidade</th>
-                <th>Status</th>
-                <th>Data</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
+    <h1>Solicitações de Adoção</h1>
 
-        <tbody>
-            @foreach (var item in Model)
-            {
+    @if (!Model.Any())
+    {
+        <div class="sem-registros">
+            Nenhuma solicitação encontrada.
+        </div>
+    }
+    else
+    {
+        <table class="tabela-solicitacoes">
+
+            <thead>
                 <tr>
-                    <td>@item.Animal?.Nome</td>
-                    <td>@item.NomeCompleto</td>
-                    <td>@item.Cidade</td>
-                    <td>@item.Status</td>
-                    <td>@item.DataSolicitacao</td>
-
-                    <td>
-                        <a asp-controller="Adocao"
-                           asp-action="Aprovar"
-                           asp-route-id="@item.Id">
-                            Aprovar
-                        </a>
-
-                        |
-
-                        <a asp-controller="Adocao"
-                           asp-action="Recusar"
-                           asp-route-id="@item.Id">
-                            Recusar
-                        </a>
-                    </td>
+                    <th>Animal</th>
+                    <th>Nome</th>
+                    <th>Cidade</th>
+                    <th>Status</th>
+                    <th>Data</th>
+                    <th>Ações</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-}
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.Animal?.Nome</td>
+
+                        <td>@item.NomeCompleto</td>
+
+                        <td>@item.Cidade</td>
+
+                        <td>
+
+                            @if (item.Status.ToString() == "Pendente")
+                            {
+                                <span class="status-pendente">
+                                    ⏳ Pendente
+                                </span>
+                            }
+                            else if (item.Status.ToString() == "Aprovada")
+                            {
+                                <span class="status-aprovada">
+                                    ✅ Aprovada
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-recusada">
+                                    ❌ Recusada
+                                </span>
+                            }
+
+                        </td>
+
+                        <td>
+                            @item.DataSolicitacao.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="Adocao"
+                               asp-action="Aprovar"
+                               asp-route-id="@item.Id"
+                               class="btn-aprovar">
+                                Aprovar
+                            </a>
+
+                            <a asp-controller="Adocao"
+                               asp-action="Recusar"
+                               asp-route-id="@item.Id"
+                               class="btn-recusar">
+                                Recusar
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    }
+
+</div>

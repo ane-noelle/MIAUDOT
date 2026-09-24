@@ -1,9 +1,14 @@
-﻿@{
+﻿
+@model Miaudote.Web.ViewModels.HomeIndexViewModel
+
+@{
     ViewData["Title"] = "Início";
 }
 
 <section class="hero">
+
     <div class="texto">
+
         <h1>
             Adote um Amigo,<br />
             <span>Mude uma Vida</span>
@@ -15,18 +20,26 @@
         </p>
 
         <div class="botoes">
-    <a href="#pets" class="btn-rosa">♡ Adotar Agora</a>
-    <a href="#pets" class="btn-busca">🔍 Buscar Pets</a>
-</div>
+
+            <a href="#pets" class="botao">
+                ♡ Adotar Agora
+            </a>
+
+            <a href="#pets" class="botao">
+                🔍 Buscar Pets
+            </a>
+
+        </div>
 
         <div class="infos">
+
             <div>
-                <h3>0</h3>
+                <h3>@Model.QuantidadeAdocoesConcluidas</h3>
                 <p>Adoções realizadas</p>
             </div>
 
             <div>
-                <h3>0</h3>
+                <h3>@Model.QuantidadeAnimaisDisponiveis</h3>
                 <p>Pets disponíveis</p>
             </div>
 
@@ -34,15 +47,21 @@
                 <h3>100%</h3>
                 <p>Amor pelos animais</p>
             </div>
+
         </div>
+
     </div>
 
     <div class="imagem">
-        <img src="/imagens/cachorro.jpg" alt="Cachorro disponível para adoção" />
+        <img src="~/imagens/cachorro.jpg"
+             alt="Cachorro para adoção" />
     </div>
+
 </section>
 
+
 <section class="filtros" aria-label="Filtros de animais">
+
     <select aria-label="Filtrar por cidade">
         <option value="">Selecione a cidade</option>
         <option value="sao-paulo">São Paulo - SP</option>
@@ -63,102 +82,104 @@
         <option value="medio">Médio</option>
         <option value="grande">Grande</option>
     </select>
+
 </section>
+
 
 <section id="pets" class="pets-lista">
-    <article class="pet-card">
-        <img src="/imagens/cachorro.jpg" alt="Max" />
 
-        <span class="tag">Cão</span>
-        <div class="idade">3 anos</div>
+    @foreach (var animal in Model.Animais)
+    {
+        <article class="pet-card">
 
-      <h3>
+            <div class="pet-imagem">
+                <img src="~/imagens/@animal.NomeArquivoImagem"
+                     alt="Foto de @animal.Nome" />
+            </div>
 
-<a href="/Animais/Detalhes/1">Max</a>
-</h3>
+            <span class="tag">
+                @(animal.Especie?.Nome ?? "Pet")
+            </span>
 
-        <p>Golden Retriever</p>
-        <p>📍 São Paulo, SP</p>
+            <div class="idade">
 
-        <div class="tags">
-            <span>Carinhoso</span>
-            <span>Brincalhão</span>
-        </div>
+                @if (animal.IdadeAproximadaMeses < 12)
+                {
+                    <span>
+                        @animal.IdadeAproximadaMeses meses
+                    </span>
+                }
+                else if (animal.IdadeAproximadaMeses < 24)
+                {
+                    <span>
+                        1 ano
+                    </span>
+                }
+                else
+                {
+                    <span>
+                        @(animal.IdadeAproximadaMeses / 12) anos
+                    </span>
+                }
 
-        <div class="status">
-            <span>✔ Vacinado</span>
-            <span>✔ Castrado</span>
-        </div>
-    </article>
+            </div>
 
-    <article class="pet-card">
-        <img src="/imagens/luna.jpg" alt="Luna" />
+            <h3>
+                <a asp-controller="Animais"
+                   asp-action="Detalhes"
+                   asp-route-id="@animal.Id">
+                    @animal.Nome
+                </a>
+            </h3>
 
-        <span class="tag">Gato</span>
-        <div class="idade">2 anos</div>
+            <p>
+                @(string.IsNullOrWhiteSpace(animal.Raca)
+                    ? "Sem raça definida"
+                    : animal.Raca)
+            </p>
 
-       <h3>
-   <a href="/Animais/Detalhes/2">Luna</a>
-   </h3>
-        <p>Gato Laranja</p>
-        <p>📍 Rio de Janeiro, RJ</p>
+            <p>
+                📍 @(animal.Cidade?.Nome ?? "Cidade não informada")
+            </p>
 
-        <div class="tags">
-            <span>Independente</span>
-            <span>Calma</span>
-        </div>
+            <div class="tags">
 
-        <div class="status">
-            <span>✔ Vacinada</span>
-            <span>✔ Castrada</span>
-        </div>
-    </article>
+                @foreach (var temp in animal.AnimaisTemperamentos.Take(2))
+                {
+                    if (temp.Temperamento != null)
+                    {
+                        <span>
+                            @temp.Temperamento.Nome
+                        </span>
+                    }
+                }
 
-    <article class="pet-card">
-        <img src="/imagens/bob.jpg" alt="Bob" />
+            </div>
 
-        <span class="tag">Cão</span>
-        <div class="idade">4 anos</div>
+            <div class="status">
 
-       <h3>
-   <a href="/Animais/Detalhes/3">Bob</a>
-   </h3>
+                @if (animal.Vacinado)
+                {
+                    <span>✔ Vacinado</span>
+                }
+                else
+                {
+                    <span>✖ Não vacinado</span>
+                }
 
-        <p>Beagle</p>
-        <p>📍 Belo Horizonte, MG</p>
+                @if (animal.Castrado)
+                {
+                    <span>✔ Castrado</span>
+                }
+                else
+                {
+                    <span>✖ Não castrado</span>
+                }
 
-        <div class="tags">
-            <span>Energético</span>
-            <span>Sociável</span>
-        </div>
+            </div>
 
-        <div class="status">
-            <span>✔ Vacinado</span>
-            <span>✖ Não castrado</span>
-        </div>
-    </article>
+        </article>
+    }
 
-    <article class="pet-card">
-        <img src="/imagens/mimi.jpg" alt="Mimi" />
-
-        <span class="tag">Gato</span>
-        <div class="idade">1 ano</div>
-
-        <h3>
-   <a href="/Animais/Detalhes/4">Mimi</a>
-   </h3>
-
-        <p>Gato Siamês</p>
-        <p>📍 Campinas, SP</p>
-
-        <div class="tags">
-            <span>Carinhosa</span>
-            <span>Calma</span>
-        </div>
-
-        <div class="status">
-            <span>✔ Vacinada</span>
-            <span>✔ Castrada</span>
-        </div>
-    </article>
 </section>
+

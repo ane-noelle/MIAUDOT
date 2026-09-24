@@ -4,35 +4,43 @@
     ViewData["Title"] = "Editar Animal";
 }
 
-<h1>Editar Animal</h1>
+<div class="formulario-area">
 
-<form method="post">
+    <div class="form-box">
 
-    <input asp-for="Id" type="hidden" />
+        <h1>Editar Animal</h1>
 
-    <div>
-        <label asp-for="Nome"></label>
-        <input asp-for="Nome" />
+        <p>
+            Atualize as informações do animal.
+        </p>
+
+        <form method="post">
+
+            <input asp-for="Id" type="hidden" />
+
+            <label asp-for="Nome"></label>
+            <input asp-for="Nome" />
+
+            <label asp-for="Raca"></label>
+            <input asp-for="Raca" />
+
+            <label asp-for="Descricao"></label>
+
+            <textarea asp-for="Descricao"
+                      rows="6">
+            </textarea>
+
+            <div class="botoes-form">
+
+                <button type="submit"
+                        class="enviar">
+                    Salvar Alterações
+                </button>
+
+            </div>
+
+        </form>
+
     </div>
 
-    <br />
-
-    <div>
-        <label asp-for="Raca"></label>
-        <input asp-for="Raca" />
-    </div>
-
-    <br />
-
-    <div>
-        <label asp-for="Descricao"></label>
-        <textarea asp-for="Descricao" rows="5"></textarea>
-    </div>
-
-    <br />
-
-    <button type="submit">
-        Salvar Alterações
-    </button>
-
-</form>
+</div>

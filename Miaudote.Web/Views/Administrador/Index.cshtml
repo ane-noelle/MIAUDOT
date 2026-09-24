@@ -2,45 +2,54 @@
     ViewData["Title"] = "Painel Administrativo";
 }
 
-<h1>Painel Administrativo</h1>
+<div class="painel-admin">
 
-<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    <h1>Painel Administrativo</h1>
 
-    <div style="border:1px solid #ccc; padding:20px;">
-        <h3>Animais</h3>
-        <p>@ViewBag.TotalAnimais</p>
+    <div class="cards-dashboard">
+
+        <div class="card-dashboard animais">
+            <h3>🐾 Animais</h3>
+            <p>@ViewBag.TotalAnimais</p>
+        </div>
+
+        <div class="card-dashboard pendentes">
+            <h3>⏳ Pendentes</h3>
+            <p>@ViewBag.Pendentes</p>
+        </div>
+
+        <div class="card-dashboard aprovadas">
+            <h3>✅ Aprovadas</h3>
+            <p>@ViewBag.Aprovadas</p>
+        </div>
+
+        <div class="card-dashboard recusadas">
+            <h3>❌ Recusadas</h3>
+            <p>@ViewBag.Recusadas</p>
+        </div>
+
     </div>
 
-    <div style="border:1px solid #ccc; padding:20px;">
-        <h3>Pendentes</h3>
-        <p>@ViewBag.Pendentes</p>
-    </div>
+    <div class="admin-acoes">
 
-    <div style="border:1px solid #ccc; padding:20px;">
-        <h3>Aprovadas</h3>
-        <p>@ViewBag.Aprovadas</p>
-    </div>
+        <a asp-controller="Adocao"
+           asp-action="Solicitacoes"
+           class="admin-btn">
+            Gerenciar Solicitações
+        </a>
 
-    <div style="border:1px solid #ccc; padding:20px;">
-        <h3>Recusadas</h3>
-        <p>@ViewBag.Recusadas</p>
+        <a asp-controller="Administrador"
+           asp-action="Animais"
+           class="admin-btn">
+            Gerenciar Animais
+        </a>
+
+        <a asp-controller="Administrador"
+           asp-action="Mensagens"
+           class="admin-btn">
+            Ver Mensagens
+        </a>
+
     </div>
 
 </div>
-
-<hr />
-
-<p>
-    <a asp-controller="Adocao"
-       asp-action="Solicitacoes">
-        Gerenciar Solicitações
-    </a>
-</p>
-
-<p>
-    <a asp-controller="Animais"
-       asp-action="Index">
-        Ver Animais
-    </a>
-</p>
-``
