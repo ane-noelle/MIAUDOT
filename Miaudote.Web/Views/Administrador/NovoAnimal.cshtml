@@ -5,87 +5,134 @@
 }
 
 <div class="formulario-area">
-
     <div class="form-box">
 
         <h1>Novo Animal</h1>
 
         <p>
-            Preencha os dados do animal que será disponibilizado para adoção.
+            Preencha os dados e selecione uma foto do animal.
         </p>
 
-        <form method="post">
+        <form asp-controller="Administrador"
+              asp-action="NovoAnimal"
+              method="post"
+              enctype="multipart/form-data"
+              asp-antiforgery="false">
 
-            <label>Nome</label>
-            <input asp-for="Nome" />
+            @Html.AntiForgeryToken()
 
-            <label>Espécie</label>
-            <select asp-for="EspecieId">
+            <div asp-validation-summary="All"
+                 class="validacao-formulario"
+                 role="alert"></div>
+
+            <label asp-for="Nome"></label>
+            <input asp-for="Nome"
+                   maxlength="100"
+                   required />
+            <span asp-validation-for="Nome"></span>
+
+            <label asp-for="EspecieId">Espécie</label>
+            <select asp-for="EspecieId" required>
+                <option value="">Selecione a espécie</option>
                 <option value="1">Cão</option>
                 <option value="2">Gato</option>
             </select>
+            <span asp-validation-for="EspecieId"></span>
 
-            <label>Cidade</label>
-            <select asp-for="CidadeId">
-                <option value="1">Barra Bonita</option>
-                <option value="2">Jaú</option>
-                <option value="3">Botucatu</option>
+            <label asp-for="CidadeId">Cidade</label>
+            <select asp-for="CidadeId" required>
+                <option value="">Selecione a cidade</option>
+                <option value="1">Barra Bonita - SP</option>
+                <option value="2">São Paulo - SP</option>
+                <option value="3">Campinas - SP</option>
+                <option value="4">Rio de Janeiro - RJ</option>
+                <option value="5">Belo Horizonte - MG</option>
             </select>
+            <span asp-validation-for="CidadeId"></span>
 
-            <label>Raça</label>
-            <input asp-for="Raca" />
+            <label asp-for="Raca"></label>
+            <input asp-for="Raca" maxlength="100" />
+            <span asp-validation-for="Raca"></span>
 
-            <label>Idade (meses)</label>
-            <input asp-for="IdadeAproximadaMeses" />
+            <label asp-for="IdadeAproximadaMeses">
+                Idade aproximada em meses
+            </label>
+            <input asp-for="IdadeAproximadaMeses"
+                   type="number"
+                   min="0"
+                   max="360"
+                   required />
+            <span asp-validation-for="IdadeAproximadaMeses"></span>
 
-            <label>Porte</label>
-            <select asp-for="Porte">
+            <label asp-for="Porte"></label>
+            <select asp-for="Porte" required>
+                <option value="">Selecione o porte</option>
                 <option value="1">Pequeno</option>
                 <option value="2">Médio</option>
                 <option value="3">Grande</option>
             </select>
+            <span asp-validation-for="Porte"></span>
 
-            <label>Gênero</label>
-            <select asp-for="Genero">
+            <label asp-for="Genero">Gênero</label>
+            <select asp-for="Genero" required>
+                <option value="">Selecione o gênero</option>
                 <option value="1">Macho</option>
                 <option value="2">Fêmea</option>
             </select>
+            <span asp-validation-for="Genero"></span>
 
-            <label>Status</label>
-            <select asp-for="Status">
+            <label asp-for="Status"></label>
+            <select asp-for="Status" required>
                 <option value="1">Disponível</option>
-                <option value="2">Em Processo</option>
+                <option value="2">Em processo</option>
                 <option value="3">Adotado</option>
                 <option value="4">Indisponível</option>
             </select>
+            <span asp-validation-for="Status"></span>
 
-            <label>Descrição</label>
-
+            <label asp-for="Descricao">Descrição</label>
             <textarea asp-for="Descricao"
-                      rows="5">
-            </textarea>
+                      rows="5"
+                      minlength="10"
+                      maxlength="3000"
+                      required></textarea>
+            <span asp-validation-for="Descricao"></span>
 
-            <label>
-                <input asp-for="Vacinado" />
-                Vacinado
-            </label>
+            <div class="novo-animal-saude">
+                <label>
+                    <input asp-for="Vacinado" />
+                    Vacinado
+                </label>
 
-            <label>
-                <input asp-for="Castrado" />
-                Castrado
-            </label>
+                <label>
+                    <input asp-for="Castrado" />
+                    Castrado
+                </label>
+            </div>
+
+            <label for="foto">Foto do animal</label>
+
+            <input type="file"
+                   id="foto"
+                   name="foto"
+                   accept=".jpg,.jpeg,.png" />
+
+            <span class="foto-orientacao">
+                Selecione uma imagem JPG ou PNG de até 5 MB.
+            </span>
 
             <div class="botoes-form">
-
-                <button type="submit"
-                        class="enviar">
+                <button type="submit" class="enviar">
                     Cadastrar Animal
                 </button>
 
+                <a asp-controller="Administrador"
+                   asp-action="Animais"
+                   class="cancelar">
+                    Cancelar
+                </a>
             </div>
 
         </form>
-
     </div>
-
 </div>

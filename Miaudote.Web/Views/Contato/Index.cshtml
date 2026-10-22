@@ -4,128 +4,146 @@
     ViewData["Title"] = "Contato";
 }
 
-<section class="contato-hero">
-    <div class="contato-texto">
+<div class="contato-pagina">
 
-        <h1>
-            Fale com <span>a gente!</span>
-        </h1>
+    <section class="contato-apresentacao">
+        <div>
+            <h1>Fale com <span>a gente!</span></h1>
 
-        <p>
-            Estamos aqui para tirar dúvidas, ouvir sugestões ou ajudar
-            no que for preciso. Será um prazer falar com você!
-        </p>
-
-    </div>
-
-    <div class="contato-img">
-        <img src="/imagens/contato.png"
-             alt="Ilustração da página de contato" />
-    </div>
-</section>
-
-<section class="contato-box">
-
-    <div class="info-contato">
-
-        <h3>Outrosidden="true">📧</span>
-
-            <div>
-                <p class="titulo">E-mail</p>
-                <p>contato@miaudote.com.br</p>
-            </div>
+            <p>
+                Estamos aqui para tirar dúvidas, ouvir sugestões
+                ou ajudar no que for preciso.
+            </p>
         </div>
 
-        <div class="item">
-            <span aria-hidden="true">📱</span>
+        <img src="@Url.Content("~/imagens/contato.png")"
+             alt="Cachorro e gato na página de contato" />
+    </section>
 
-            <div>
-                <p class="titulo">Telefone / WhatsApp</p>
-                <p>Canal demonstrativo do projeto</p>
+    <section class="contato-conteudo">
+
+        <aside class="contato-canais">
+            <h2>Outros canais</h2>
+
+            <div class="contato-canal">
+                <span class="contato-canal-icone"
+                      aria-hidden="true">✉</span>
+
+                <div>
+                    <h3>E-mail</h3>
+                    <p>contato@miaudote.com.br</p>
+                </div>
             </div>
+
+            <div class="contato-canal">
+                <span class="contato-canal-icone"
+                      aria-hidden="true">☎</span>
+
+                <div>
+                    <h3>Telefone / WhatsApp</h3>
+                    <p>Canal demonstrativo do projeto.</p>
+                </div>
+            </div>
+
+            <p class="contato-canais-nota">
+                Você também pode entrar em contato
+                preenchendo o formulário ao lado.
+            </p>
+        </aside>
+
+        <div class="contato-form-card">
+            <h2>Envie sua mensagem</h2>
+
+            @if (TempData["Sucesso"] != null)
+            {
+                <div class="contato-aviso-sucesso" role="status">
+                    @TempData["Sucesso"]
+                </div>
+            }
+
+            <form asp-controller="Contato"
+                  asp-action="Index"
+                  method="post"
+                  asp-antiforgery="false">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="contato-validacao"
+                     role="alert"></div>
+
+                <div class="contato-campos-linha">
+                    <div class="contato-campo">
+                        <label for="contato-nome">Nome completo</label>
+
+                        <input type="text"
+                               id="contato-nome"
+                               name="Nome"
+                               value="@Model?.Nome"
+                               placeholder="Seu nome"
+                               minlength="3"
+                               maxlength="150"
+                               autocomplete="name"
+                               required />
+                    </div>
+
+                    <div class="contato-campo">
+                        <label for="contato-email">E-mail</label>
+
+                        <input type="email"
+                               id="contato-email"
+                               name="Email"
+                               value="@Model?.Email"
+                               placeholder="Seu e-mail"
+                               maxlength="254"
+                               autocomplete="email"
+                               required />
+                    </div>
+                </div>
+
+                <div class="contato-campo">
+                    <label for="contato-assunto">Assunto</label>
+
+                    <input type="text"
+                           id="contato-assunto"
+                           name="Assunto"
+                           value="@Model?.Assunto"
+                           placeholder="Sobre o que deseja falar?"
+                           minlength="3"
+                           maxlength="150"
+                           required />
+                </div>
+
+                <div class="contato-campo">
+                    <label for="contato-mensagem">Mensagem</label>
+
+                    <textarea id="contato-mensagem"
+                              name="Mensagem"
+                              placeholder="Escreva sua mensagem"
+                              rows="3"
+                              minlength="10"
+                              maxlength="2000"
+                              required>@Model?.Mensagem</textarea>
+                </div>
+
+                <button type="submit" class="contato-enviar">
+                    Enviar mensagem
+                </button>
+
+            </form>
         </div>
 
-    </div>
+    </section>
 
-    <div class="form-contato">
+    <section class="contato-faixa-final">
+        <div>
+            <h2>Juntos por mais amor e adoção!</h2>
+            <p>Sua mensagem contribui com o projeto MIAUDOTE.</p>
+        </div>
 
-        <h3>Envie sua mensagem</h3>
-
-        @if (TempData["Sucesso"] != null)
-        {
-            <div class="mensagem-sucesso">
-                @TempData["Sucesso"]
-            </div>
-        }
-
-     <form method="post">
-
-            @Html.AntiForgeryToken()
-
-            <div asp-validation-summary="All"></div>
-
-            <input type="hidden"
-                   asp-for="Id" />
-
-            <div class="linha">
-
-                <input type="text"
-                       name="Nome"
-                       placeholder="Nome completo"
-                       maxlength="150"
-                       required />
-
-                <input type="email"
-                       name="Email"
-                       placeholder="E-mail"
-                       maxlength="254"
-                       required />
-
-            </div>
-
-            <input type="text"
-                   name="Assunto"
-                   placeholder="Assunto"
-                   maxlength="150"
-                   required />
-
-            <textarea name="Mensagem"
-                      rows="5"
-                      maxlength="2000"
-                      placeholder="Sua mensagem"
-                      required></textarea>
-
-            <button type="submit">
-                ✈ Enviar mensagem
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-<section class="cta-contato">
-
-    <div class="cta-texto">
-
-        <h3>Juntos por mais amor e adoção!</h3>
-
-        <p>
-            Sua mensagem pode colaborar com o desenvolvimento
-            do projeto MIAUDOTE.
-        </p>
-
-        /Animais
-            ♡ Ver animais disponíveis
+        <a href="@Url.Action("Index", "Home")#pets">
+            Ver animais disponíveis
         </a>
+    </section>
 
-    </div>
-
-    <div class="cta-img">
-
-        /imagens/contato.png
-
-    </div>
-
-</section>
+</div>

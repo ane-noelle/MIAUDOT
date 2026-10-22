@@ -1,0 +1,50 @@
+@model Miaudote.Web.Models.Animal
+
+@{
+    ViewData["Title"] = "Desativar Animal";
+}
+
+<div class="formulario-area">
+    <div class="form-box">
+
+        <h1>Desativar animal</h1>
+
+        <p>
+            Você deseja retirar
+            <strong>@Model.Nome</strong>
+            da divulgação?
+        </p>
+
+        <p>
+            O animal deixará de aparecer na página inicial.
+            O cadastro e as solicitações existentes serão preservados.
+        </p>
+
+        <form asp-controller="Administrador"
+              asp-action="ConfirmarExclusaoAnimal"
+              method="post"
+              asp-antiforgery="false">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <div class="botoes-form">
+
+                <button type="submit" class="enviar">
+                    Confirmar desativação
+                </button>
+
+                <a asp-controller="Administrador"
+                   asp-action="Animais"
+                   class="cancelar">
+                    Cancelar
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+</div>

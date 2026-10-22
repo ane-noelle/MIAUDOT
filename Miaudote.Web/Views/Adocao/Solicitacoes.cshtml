@@ -1,4 +1,5 @@
 @model List<Miaudote.Web.Models.SolicitacaoAdocao>
+@using Miaudote.Web.Enums
 
 @{
     ViewData["Title"] = "Solicitações";
@@ -8,7 +9,14 @@
 
     <h1>Solicitações de Adoção</h1>
 
-    @if (!Model.Any())
+    @if (TempData["SucessoAdministrativo"] != null)
+    {
+        <div class="mensagem-sucesso" role="status">
+            @TempData["SucessoAdministrativo"]
+        </div>
+    }
+
+    @if (Model.Count == 0)
     {
         <div class="sem-registros">
             Nenhuma solicitação encontrada.
@@ -16,82 +24,121 @@
     }
     else
     {
-        <table class="tabela-solicitacoes">
-
-            <thead>
-                <tr>
-                    <th>Animal</th>
-                    <th>Nome</th>
-                    <th>Cidade</th>
-                    <th>Status</th>
-                    <th>Data</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                @foreach (var item in Model)
-                {
+        <div class="solicitacoes-tabela-area">
+            <table class="tabela-solicitacoes">
+                <thead>
                     <tr>
-
-                        <td>@item.Animal?.Nome</td>
-
-                        <td>@item.NomeCompleto</td>
-
-                        <td>@item.Cidade</td>
-
-                        <td>
-
-                            @if (item.Status.ToString() == "Pendente")
-                            {
-                                <span class="status-pendente">
-                                    ⏳ Pendente
-                                </span>
-                            }
-                            else if (item.Status.ToString() == "Aprovada")
-                            {
-                                <span class="status-aprovada">
-                                    ✅ Aprovada
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="status-recusada">
-                                    ❌ Recusada
-                                </span>
-                            }
-
-                        </td>
-
-                        <td>
-                            @item.DataSolicitacao.ToString("dd/MM/yyyy")
-                        </td>
-
-                        <td>
-
-                            <a asp-controller="Adocao"
-                               asp-action="Aprovar"
-                               asp-route-id="@item.Id"
-                               class="btn-aprovar">
-                                Aprovar
-                            </a>
-
-                            <a asp-controller="Adocao"
-                               asp-action="Recusar"
-                               asp-route-id="@item.Id"
-                               class="btn-recusar">
-                                Recusar
-                            </a>
-
-                        </td>
-
+                        <th scope="col">Animal</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Cidade</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Ações</th>
                     </tr>
-                }
+                </thead>
 
-            </tbody>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(item.Animal?.Nome ?? "Não informado")</td>
+                            <td>@item.NomeCompleto</td>
+                            <td>@item.Cidade</td>
 
-        </table>
+                            <td>
+                                @switch (item.Status)
+                                {
+                                    case StatusSolicitacao.Pendente:
+                                        <span class="status-pendente">
+                                            Pendente
+                                        </span>
+                                        break;
+
+                                    case StatusSolicitacao.EmAnalise:
+                                        <span class="status-pendente">
+                                            Em análise
+                                        </span>
+                                        break;
+
+                                    case StatusSolicitacao.Aprovada:
+                                        <span class="status-aprovada">
+                                            Aprovada
+                                        </span>
+                                        break;
+
+                                    case StatusSolicitacao.Recusada:
+                                        <span class="status-recusada">
+                                            Recusada
+                                        </span>
+                                        break;
+
+                                    case StatusSolicitacao.Concluida:
+                                        <span class="status-aprovada">
+                                            Concluída
+                                        </span>
+                                        break;
+
+                                    default:
+                                        <span>@item.Status</span>
+                                        break;
+                                }
+                            </td>
+
+                            <td>
+                                @item.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                <div class="solicitacoes-acoes">
+
+                                    <form asp-controller="Adocao"
+                                          asp-action="Aprovar"
+                                          method="post"
+                                          asp-antiforgery="false">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="btn-aprovar">
+                                            Aprovar
+                                        </button>
+                                    </form>
+
+                                    <form asp-controller="Adocao"
+                                          asp-action="Recusar"
+                                          method="post"
+                                          asp-antiforgery="false">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="btn-recusar">
+                                            Recusar
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     }
+
+    <p class="solicitacoes-voltar">
+        <a asp-controller="Administrador"
+           asp-action="Index">
+            ← Voltar ao painel
+        </a>
+    </p>
 
 </div>

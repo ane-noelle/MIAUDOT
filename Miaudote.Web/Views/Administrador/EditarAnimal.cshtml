@@ -5,42 +5,74 @@
 }
 
 <div class="formulario-area">
-
     <div class="form-box">
 
         <h1>Editar Animal</h1>
 
         <p>
-            Atualize as informações do animal.
+            Atualize as informações e, se desejar, selecione uma nova foto.
         </p>
 
-        <form method="post">
+        <form asp-controller="Administrador"
+              asp-action="EditarAnimal"
+              method="post"
+              enctype="multipart/form-data"
+              asp-antiforgery="false">
+
+            @Html.AntiForgeryToken()
 
             <input asp-for="Id" type="hidden" />
 
+            <div asp-validation-summary="All"
+                 class="validacao-formulario"
+                 role="alert"></div>
+
             <label asp-for="Nome"></label>
             <input asp-for="Nome" />
+            <span asp-validation-for="Nome"></span>
 
             <label asp-for="Raca"></label>
             <input asp-for="Raca" />
+            <span asp-validation-for="Raca"></span>
 
             <label asp-for="Descricao"></label>
+            <textarea asp-for="Descricao" rows="5"></textarea>
+            <span asp-validation-for="Descricao"></span>
 
-            <textarea asp-for="Descricao"
-                      rows="6">
-            </textarea>
+            @if (!string.IsNullOrWhiteSpace(Model.NomeArquivoImagem))
+            {
+                <div class="edicao-foto-atual">
+                    <p>Foto atual</p>
+
+                    <img src="@Url.Content("~/imagens/" + Model.NomeArquivoImagem)"
+                         alt="Foto atual de @Model.Nome" />
+                </div>
+            }
+
+            <label for="foto">Selecionar nova foto</label>
+
+            <input type="file"
+                   id="foto"
+                   name="foto"
+                   accept=".jpg,.jpeg,.png" />
+
+            <span class="foto-orientacao">
+                Selecione uma imagem JPG ou PNG de até 5 MB.
+                Deixe vazio para manter a foto atual.
+            </span>
 
             <div class="botoes-form">
-
-                <button type="submit"
-                        class="enviar">
+                <button type="submit" class="enviar">
                     Salvar Alterações
                 </button>
 
+                <a asp-controller="Administrador"
+                   asp-action="Animais"
+                   class="cancelar">
+                    Cancelar
+                </a>
             </div>
 
         </form>
-
     </div>
-
 </div>
