@@ -1,14 +1,11 @@
-﻿
-@model Miaudote.Web.ViewModels.HomeIndexViewModel
+﻿@model Miaudote.Web.ViewModels.HomeIndexViewModel
 
 @{
     ViewData["Title"] = "Início";
 }
 
 <section class="hero">
-
     <div class="texto">
-
         <h1>
             Adote um Amigo,<br />
             <span>Mude uma Vida</span>
@@ -20,19 +17,16 @@
         </p>
 
         <div class="botoes">
-
-            <a href="#pets" class="botao">
+            <a href="#pets" class="btn-rosa">
                 ♡ Adotar Agora
             </a>
 
-            <a href="#pets" class="botao">
+            <a href="#filtros-pets" class="btn-busca">
                 🔍 Buscar Pets
             </a>
-
         </div>
 
         <div class="infos">
-
             <div>
                 <h3>@Model.QuantidadeAdocoesConcluidas</h3>
                 <p>Adoções realizadas</p>
@@ -47,54 +41,111 @@
                 <h3>100%</h3>
                 <p>Amor pelos animais</p>
             </div>
-
         </div>
-
     </div>
 
     <div class="imagem">
         <img src="~/imagens/cachorro.jpg"
              alt="Cachorro para adoção" />
     </div>
-
 </section>
 
+<section id="filtros-pets"
+         class="filtros"
+         aria-label="Filtros de animais">
 
-<section class="filtros" aria-label="Filtros de animais">
+    <select id="filtro-cidade" aria-label="Filtrar por cidade">
+        <option value="">Todas as cidades</option>
 
-    <select aria-label="Filtrar por cidade">
-        <option value="">Selecione a cidade</option>
-        <option value="sao-paulo">São Paulo - SP</option>
-        <option value="campinas">Campinas - SP</option>
-        <option value="rio-de-janeiro">Rio de Janeiro - RJ</option>
-        <option value="belo-horizonte">Belo Horizonte - MG</option>
+        @foreach (var grupo in Model.Animais
+            .Where(a => a.Cidade != null)
+            .GroupBy(a => a.CidadeId)
+            .OrderBy(g => g.First().Cidade!.Nome))
+        {
+            var cidade = grupo.First().Cidade!;
+
+            <option value="@grupo.Key">
+                @cidade.Nome - @cidade.Uf
+            </option>
+        }
     </select>
 
-    <select aria-label="Filtrar por espécie">
+    <select id="filtro-especie" aria-label="Filtrar por espécie">
         <option value="">Todas as espécies</option>
-        <option value="cao">Cão</option>
-        <option value="gato">Gato</option>
+
+        @foreach (var grupo in Model.Animais
+            .Where(a => a.Especie != null)
+            .GroupBy(a => a.EspecieId)
+            .OrderBy(g => g.First().Especie!.Nome))
+        {
+            <option value="@grupo.Key">
+                @grupo.First().Especie!.Nome
+            </option>
+        }
     </select>
 
-    <select aria-label="Filtrar por porte">
+    <select id="filtro-porte" aria-label="Filtrar por porte">
         <option value="">Todos os portes</option>
-        <option value="pequeno">Pequeno</option>
-        <option value="medio">Médio</option>
-        <option value="grande">Grande</option>
+        <option value="1">Pequeno</option>
+        <option value="2">Médio</option>
+        <option value="3">Grande</option>
     </select>
 
+    <button type="button"
+            id="limpar-filtros"
+            class="home-limpar-filtros">
+        Limpar filtros
+    </button>
 </section>
 
+<p id="resultado-filtros"
+   class="home-resultado-filtros"
+   role="status"
+   aria-live="polite">
+    @Model.Animais.Count animal(is) disponível(is).
+</p>
 
 <section id="pets" class="pets-lista">
-
     @foreach (var animal in Model.Animais)
     {
-        <article class="pet-card">
+        var anos = animal.IdadeAproximadaMeses / 12;
+        var meses = animal.IdadeAproximadaMeses % 12;
+        var idade = string.Empty;
+
+        if (anos == 0)
+        {
+            idade =
+                $"{meses} {(meses == 1 ? "mês" : "meses")}";
+        }
+        else if (meses == 0)
+        {
+            idade =
+                $"{anos} {(anos == 1 ? "ano" : "anos")}";
+        }
+        else
+        {
+            idade =
+                $"{anos} {(anos == 1 ? "ano" : "anos")} e " +
+                $"{meses} {(meses == 1 ? "mês" : "meses")}";
+        }
+
+        <article class="pet-card"
+                 data-cidade="@animal.CidadeId"
+                 data-especie="@animal.EspecieId"
+                 data-porte="@((int)animal.Porte)">
 
             <div class="pet-imagem">
-                <img src="~/imagens/@animal.NomeArquivoImagem"
-                     alt="Foto de @animal.Nome" />
+                @if (!string.IsNullOrWhiteSpace(animal.NomeArquivoImagem))
+                {
+                    <img src="@Url.Content("~/imagens/" + animal.NomeArquivoImagem)"
+                         alt="Foto de @animal.Nome" />
+                }
+                else
+                {
+                    <div class="home-sem-foto">
+                        Foto não cadastrada
+                    </div>
+                }
             </div>
 
             <span class="tag">
@@ -102,26 +153,7 @@
             </span>
 
             <div class="idade">
-
-                @if (animal.IdadeAproximadaMeses < 12)
-                {
-                    <span>
-                        @animal.IdadeAproximadaMeses meses
-                    </span>
-                }
-                else if (animal.IdadeAproximadaMeses < 24)
-                {
-                    <span>
-                        1 ano
-                    </span>
-                }
-                else
-                {
-                    <span>
-                        @(animal.IdadeAproximadaMeses / 12) anos
-                    </span>
-                }
-
+                @idade
             </div>
 
             <h3>
@@ -140,46 +172,101 @@
 
             <p>
                 📍 @(animal.Cidade?.Nome ?? "Cidade não informada")
+                @if (animal.Cidade != null)
+                {
+                    <span> - @animal.Cidade.Uf</span>
+                }
             </p>
 
             <div class="tags">
-
                 @foreach (var temp in animal.AnimaisTemperamentos.Take(2))
                 {
                     if (temp.Temperamento != null)
                     {
-                        <span>
-                            @temp.Temperamento.Nome
-                        </span>
+                        <span>@temp.Temperamento.Nome</span>
                     }
                 }
-
             </div>
 
             <div class="status">
+                <span>
+                    @(animal.Vacinado
+                        ? "✔ Vacinado"
+                        : "✖ Não vacinado")
+                </span>
 
-                @if (animal.Vacinado)
-                {
-                    <span>✔ Vacinado</span>
-                }
-                else
-                {
-                    <span>✖ Não vacinado</span>
-                }
-
-                @if (animal.Castrado)
-                {
-                    <span>✔ Castrado</span>
-                }
-                else
-                {
-                    <span>✖ Não castrado</span>
-                }
-
+                <span>
+                    @(animal.Castrado
+                        ? "✔ Castrado"
+                        : "✖ Não castrado")
+                </span>
             </div>
-
         </article>
     }
-
 </section>
 
+@section Scripts {
+    <script>
+        (() => {
+            const cidade = document.getElementById("filtro-cidade");
+            const especie = document.getElementById("filtro-especie");
+            const porte = document.getElementById("filtro-porte");
+            const limpar = document.getElementById("limpar-filtros");
+            const resultado = document.getElementById("resultado-filtros");
+            const cards = document.querySelectorAll("#pets .pet-card");
+
+            function filtrarAnimais() {
+                let quantidade = 0;
+
+                cards.forEach(card => {
+                    const correspondeCidade =
+                        cidade.value === "" ||
+                        card.dataset.cidade === cidade.value;
+
+                    const correspondeEspecie =
+                        especie.value === "" ||
+                        card.dataset.especie === especie.value;
+
+                    const correspondePorte =
+                        porte.value === "" ||
+                        card.dataset.porte === porte.value;
+
+                    const mostrar =
+                        correspondeCidade &&
+                        correspondeEspecie &&
+                        correspondePorte;
+
+                    card.hidden = !mostrar;
+
+                    if (mostrar) {
+                        quantidade++;
+                    }
+                });
+
+                if (quantidade === 0) {
+                    resultado.textContent =
+                        "Nenhum animal encontrado com esses filtros.";
+                } else if (quantidade === 1) {
+                    resultado.textContent = "1 animal encontrado.";
+                } else {
+                    resultado.textContent =
+                        `${quantidade} animais encontrados.`;
+                }
+            }
+
+            cidade.addEventListener("change", filtrarAnimais);
+            especie.addEventListener("change", filtrarAnimais);
+            porte.addEventListener("change", filtrarAnimais);
+
+            limpar.addEventListener("click", () => {
+                cidade.value = "";
+                especie.value = "";
+                porte.value = "";
+
+                filtrarAnimais();
+            });
+
+            filtrarAnimais();
+        })();
+    </script>
+}

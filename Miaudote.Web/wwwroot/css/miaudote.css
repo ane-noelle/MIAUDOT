@@ -2225,3 +2225,72 @@ css
     display: block;
     border-radius: 20px;
 }
+/* Botões e filtros da página inicial */
+
+.hero .botoes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.hero .botoes .btn-rosa {
+    background: #ff6fa5;
+    color: #ffffff;
+}
+
+.hero .botoes .btn-rosa:hover {
+    background: #ff4f96;
+}
+
+.hero .botoes .btn-busca {
+    background: #ededed;
+    color: #333333;
+}
+
+.hero .botoes .btn-busca:hover {
+    background: #dedede;
+}
+
+#filtros-pets {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.home-limpar-filtros {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #8d5cf6;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.home-limpar-filtros:hover {
+    background: #7447d8;
+}
+
+.home-resultado-filtros {
+    padding: 0 25px;
+    text-align: center;
+    color: #555555;
+}
+
+#pets .pet-card[hidden] {
+    display: none !important;
+}
+
+.home-sem-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 220px;
+    border-radius: 16px;
+    background: #eee7fa;
+    color: #65537e;
+}
