@@ -59,9 +59,55 @@
 </div>
     </header>
 
-    <main>
-        @RenderBody()
-    </main>
+   <main>
+    @{
+        var controllerAtual =
+            ViewContext.RouteData.Values["controller"]?.ToString();
+
+        var actionAtual =
+            ViewContext.RouteData.Values["action"]?.ToString();
+
+        var paginaAdministrativa =
+            string.Equals(
+                controllerAtual,
+                "Administrador",
+                StringComparison.OrdinalIgnoreCase)
+            &&
+            !string.Equals(
+                actionAtual,
+                "Index",
+                StringComparison.OrdinalIgnoreCase);
+
+        var paginaSolicitacoes =
+            string.Equals(
+                controllerAtual,
+                "Adocao",
+                StringComparison.OrdinalIgnoreCase)
+            &&
+            string.Equals(
+                actionAtual,
+                "Solicitacoes",
+                StringComparison.OrdinalIgnoreCase);
+
+        var mostrarVoltarPainel =
+            Context.Session.GetString("Administrador") == "true"
+            &&
+            (paginaAdministrativa || paginaSolicitacoes);
+    }
+
+    @if (mostrarVoltarPainel)
+    {
+        <div class="admin-navegacao-superior">
+            <a asp-controller="Administrador"
+               asp-action="Index"
+               class="admin-voltar-painel">
+                ← Voltar ao painel
+            </a>
+        </div>
+    }
+
+    @RenderBody()
+</main>
 
     <footer>
         <p>© @DateTime.Now.Year MIAUDOTE</p>

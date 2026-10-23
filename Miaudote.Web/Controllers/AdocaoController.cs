@@ -92,7 +92,10 @@ public class AdocaoController : Controller
         await _contexto.SaveChangesAsync();
 
         TempData["Sucesso"] =
-            "Solicitação enviada com sucesso!";
+    "Solicitação enviada com sucesso! " +
+    "A equipe responsável analisará seu pedido e enviará " +
+    "a resposta para o e-mail informado. " +
+    "As próximas etapas serão combinadas por e-mail.";
 
         return RedirectToAction(
             nameof(Solicitar),

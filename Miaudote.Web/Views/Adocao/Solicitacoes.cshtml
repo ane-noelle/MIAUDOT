@@ -9,6 +9,21 @@
 
     <h1>Solicitações de Adoção</h1>
 
+    <div class="aviso-analise-adocao">
+    <strong>Como responder ao interessado</strong>
+
+    <p>
+        Aprovar ou recusar apenas atualiza o status da solicitação
+        neste painel. A equipe deve enviar a resposta manualmente
+        para o e-mail informado pelo interessado.
+    </p>
+
+    <p>
+        A aprovação da solicitação não confirma a adoção.
+        As próximas etapas serão combinadas por e-mail.
+    </p>
+</div>
+
     @if (TempData["SucessoAdministrativo"] != null)
     {
         <div class="mensagem-sucesso" role="status">
@@ -30,6 +45,7 @@
                     <tr>
                         <th scope="col">Animal</th>
                         <th scope="col">Nome</th>
+                        <th scope="col">E-mail</th>
                         <th scope="col">Cidade</th>
                         <th scope="col">Status</th>
                         <th scope="col">Data</th>
@@ -43,6 +59,9 @@
                         <tr>
                             <td>@(item.Animal?.Nome ?? "Não informado")</td>
                             <td>@item.NomeCompleto</td>
+                            <td class="solicitacao-email">
+    @item.Email
+</td>
                             <td>@item.Cidade</td>
 
                             <td>
@@ -102,10 +121,9 @@
                                                name="id"
                                                value="@item.Id" />
 
-                                        <button type="submit"
-                                                class="btn-aprovar">
-                                            Aprovar
-                                        </button>
+                                        <button type="submit" class="btn-aprovar">
+    Aprovar solicitação
+</button>
                                     </form>
 
                                     <form asp-controller="Adocao"
@@ -118,11 +136,9 @@
                                         <input type="hidden"
                                                name="id"
                                                value="@item.Id" />
-
-                                        <button type="submit"
-                                                class="btn-recusar">
-                                            Recusar
-                                        </button>
+<button type="submit" class="btn-recusar">
+    Recusar solicitação
+</button>
                                     </form>
 
                                 </div>
@@ -134,11 +150,6 @@
         </div>
     }
 
-    <p class="solicitacoes-voltar">
-        <a asp-controller="Administrador"
-           asp-action="Index">
-            ← Voltar ao painel
-        </a>
-    </p>
+   
 
 </div>
